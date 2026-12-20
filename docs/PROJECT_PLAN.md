@@ -229,4 +229,12 @@ Still needed:
 
 ## Next Step
 
-Complete the cozy tactile design direction and main-screen flow while Xcode is unavailable. After Xcode and an iOS Simulator runtime are installed, create the native SwiftUI project and port the verified Pebble Garden rules.
+Checkpoint, 2026-12-20:
+
+- Browser prototype: win/loss, pause, retry, per-level records, sound and haptic preferences are implemented.
+- Art: generated stones, sprout, flower, soil texture, and tactile board frame are integrated. Clean-alpha native assets remain unfinished.
+- Levels: five authored layouts replace the original transformed-board set, with deterministic trays and a visible upcoming tray. Winning and losing routes are covered by automated checks.
+- Environment rechecked: Xcode is not installed in `/Applications`; the active developer directory is still `/Library/Developer/CommandLineTools`.
+- This is a browser prototype, not an installed iPhone app or App Store build.
+
+Next: playtest the five levels with first-time players and adjust clarity and difficulty. Then add persistent level completion and sequential unlocking. After Xcode and an iOS Simulator runtime are installed, create the native SwiftUI project and port the verified Pebble Garden rules. TestFlight and App Store preparation follow native device testing.

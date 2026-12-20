@@ -13,7 +13,7 @@ const neighbors = [
   [1, 0],
   [0, -1],
 ];
-const baseLayout = {
+const firstBloom = {
   beds: [[1, 2], [2, 2], [2, 3], [3, 2], [3, 3], [4, 3]],
   growth: [[2, 2, 1]],
   pebbles: [
@@ -26,7 +26,7 @@ const baseLayout = {
     [5, 1, "yellow"],
     [1, 5, "purple"],
   ],
-  solution: [[2, 1], [1, 2], [4, 3], [2, 2], [2, 3], [2, 4], [1, 1], [1, 2], [1, 3], [4, 2], [4, 3], [4, 4]],
+  solution: [[2, 1], [1, 2], [4, 3], [2, 2], [2, 3], [2, 4]],
   trays: [
     ["red", "blue", "green"],
     ["red", "red", "red"],
@@ -36,58 +36,67 @@ const baseLayout = {
   ],
 };
 const levels = [
-  createLevel({
+  {
+    ...firstBloom,
     id: "first-bloom",
     name: "First Bloom",
-    transform: "identity",
     targetFlowers: 2,
     moveLimit: 8,
     parMoves: 6,
-    hint: "Bloom two marked beds before eight moves run out.",
-  }),
-  createLevel({
-    id: "garden-turn",
-    name: "Garden Turn",
-    transform: "rotate-right",
-    colorMap: { red: "blue", blue: "green", green: "red", yellow: "purple", purple: "yellow" },
-    targetFlowers: 3,
-    moveLimit: 11,
+    hint: "Two flowers. Eight moves.",
+  },
+  {
+    id: "twin-banks-v1",
+    name: "Twin Banks",
+    targetFlowers: 2,
+    moveLimit: 10,
+    parMoves: 8,
+    hint: "Two distant beds. Ten moves.",
+    beds: [[1, 1], [4, 4]],
+    growth: [],
+    pebbles: [[1, 0, "red"], [1, 2, "red"], [4, 3, "blue"], [4, 5, "blue"], [0, 4, "yellow"], [0, 5, "yellow"], [3, 1, "green"]],
+    trays: [["red", "blue", "red"], ["red", "blue", "red"], ["blue", "blue", "green"], ["yellow", "purple", "red"]],
+    solution: [[1, 1, "red"], [4, 4, "blue"], [1, 0, "red"], [1, 1, "red"], [1, 2, "red"], [4, 3, "blue"], [4, 4, "blue"], [4, 5, "blue"]],
+  },
+  {
+    id: "four-together-v1",
+    name: "Four Together",
+    targetFlowers: 4,
+    moveLimit: 6,
+    parMoves: 4,
+    hint: "Four beds share one center.",
+    beds: [[1, 2], [2, 1], [2, 2], [3, 2]],
+    growth: [[2, 1, 1], [3, 2, 1]],
+    pebbles: [[1, 2, "green"], [2, 1, "green"], [3, 2, "green"], [0, 4, "blue"], [0, 5, "blue"], [4, 4, "purple"]],
+    trays: [["green", "red", "red"], ["red", "blue", "yellow"]],
+    solution: [[2, 2, "green"], [2, 1, "red"], [2, 2, "red"], [1, 2, "red"]],
+  },
+  {
+    id: "shared-root-v1",
+    name: "Shared Root",
+    targetFlowers: 4,
+    moveLimit: 10,
     parMoves: 9,
-    hint: "Read the turned garden and keep useful clears together.",
-  }),
-  createLevel({
-    id: "split-beds",
-    name: "Split Beds",
-    transform: "mirror",
-    colorMap: { red: "green", blue: "red", green: "blue", yellow: "yellow", purple: "purple" },
-    targetFlowers: 4,
-    moveLimit: 14,
-    parMoves: 12,
-    hint: "Plan both sides of the garden before the tray changes.",
-  }),
-  createLevel({
-    id: "tight-spiral",
-    name: "Tight Spiral",
-    transform: "rotate-180",
-    colorMap: { red: "purple", blue: "yellow", green: "red", yellow: "green", purple: "blue" },
-    targetFlowers: 4,
-    moveLimit: 13,
-    parMoves: 12,
-    hint: "Only one spare move remains. Grow beds with every clear.",
-  }),
-  createLevel({
-    id: "five-colors",
-    name: "Five Colors",
-    transform: "rotate-left",
+    hint: "A crowded crossing. Ten moves.",
+    beds: [[2, 2], [1, 2], [2, 1], [3, 2]],
+    growth: [],
+    pebbles: [[2, 2, "blue"], [2, 3, "blue"], [2, 1, "red"], [1, 2, "red"], [3, 2, "green"], [4, 2, "green"], [5, 0, "yellow"], [5, 1, "yellow"]],
+    trays: [["red", "blue", "green"], ["red", "red", "red"], ["green", "green", "green"], ["purple", "yellow", "blue"]],
+    solution: [[2, 4, "blue"], [2, 2, "red"], [2, 2, "green"], [1, 2, "red"], [2, 2, "red"], [2, 1, "red"], [3, 2, "green"], [4, 2, "green"], [4, 3, "green"]],
+  },
+  {
+    id: "long-way-home-v1",
+    name: "Long Way Home",
     targetFlowers: 5,
-    moveLimit: 15,
-    parMoves: 13,
-    hint: "The yellow bed is ready. Save its final stone for the finish.",
-    extraBeds: [[1, 4]],
-    extraGrowth: [[1, 4, 1]],
-    extraPebbles: [[0, 4, "yellow"], [1, 4, "yellow"]],
-    extraSolution: [[2, 4]],
-  }),
+    moveLimit: 10,
+    parMoves: 8,
+    hint: "Five flowers. One narrow connection.",
+    beds: [[1, 2], [2, 2], [3, 2], [3, 3], [4, 4]],
+    growth: [[4, 4, 1]],
+    pebbles: [[1, 1, "red"], [1, 2, "red"], [3, 2, "red"], [3, 3, "red"], [2, 2, "blue"], [2, 3, "blue"], [4, 3, "yellow"], [5, 4, "yellow"]],
+    trays: [["red", "yellow", "blue"], ["red", "red", "red"], ["red", "red", "green"], ["blue", "yellow", "purple"]],
+    solution: [[2, 4, "blue"], [2, 2, "red"], [4, 4, "yellow"], [1, 1, "red"], [1, 2, "red"], [3, 2, "red"], [3, 3, "red"], [2, 2, "red"]],
+  },
 ];
 const bestMovesStorageKey = "pebble-garden-best-moves";
 const levelStorageKey = "pebble-garden-level";
@@ -119,6 +128,8 @@ let hapticsEnabled = readBooleanSetting(hapticsStorageKey, true);
 
 const boardEl = document.querySelector("#board");
 const trayEl = document.querySelector("#tray");
+const nextTrayEl = document.querySelector("#next-tray");
+const nextTrayLabelEl = document.querySelector("#next-tray-label");
 const scoreEl = document.querySelector("#score");
 const messageEl = document.querySelector("#message");
 const gardenLabelEl = document.querySelector("#garden-label");
@@ -146,32 +157,6 @@ const soundToggleEl = document.querySelector("#sound-toggle");
 const hapticsToggleEl = document.querySelector("#haptics-toggle");
 const resumeGameButton = document.querySelector("#resume-game");
 const restartGameButton = document.querySelector("#restart-game");
-
-function createLevel(options) {
-  const colorMap = options.colorMap || {};
-  const transform = ([row, col]) => transformCell(row, col, options.transform);
-  const beds = [...baseLayout.beds, ...(options.extraBeds || [])].map(transform);
-  const growthEntries = [...baseLayout.growth, ...(options.extraGrowth || [])];
-  const pebbleEntries = [...baseLayout.pebbles, ...(options.extraPebbles || [])];
-  const solutionEntries = [...baseLayout.solution, ...(options.extraSolution || [])];
-
-  return {
-    ...options,
-    beds,
-    growth: growthEntries.map(([row, col, stage]) => [...transform([row, col]), stage]),
-    pebbles: pebbleEntries.map(([row, col, color]) => [...transform([row, col]), colorMap[color] || color]),
-    solution: solutionEntries.map(transform),
-    trays: baseLayout.trays.map((trayColors) => trayColors.map((color) => colorMap[color] || color)),
-  };
-}
-
-function transformCell(row, col, transform) {
-  if (transform === "rotate-right") return [col, size - 1 - row];
-  if (transform === "rotate-left") return [size - 1 - col, row];
-  if (transform === "rotate-180") return [size - 1 - row, size - 1 - col];
-  if (transform === "mirror") return [row, size - 1 - col];
-  return [row, col];
-}
 
 function newGame() {
   currentLevel = levels[levelIndex];
@@ -282,12 +267,24 @@ function renderTray() {
     card.disabled = gameOver;
     if (index === selectedIndex) card.classList.add("selected");
     card.setAttribute("aria-label", `${color} pebble`);
+    card.setAttribute("aria-pressed", String(index === selectedIndex));
     card.appendChild(createPebble(color));
     card.addEventListener("click", () => {
       selectedIndex = index;
       render();
     });
     trayEl.appendChild(card);
+  });
+  const upcoming = movesLeft > tray.length ? currentLevel.trays[trayIndex] || [] : [];
+  nextTrayEl.innerHTML = "";
+  nextTrayLabelEl.textContent = upcoming.length ? "Next" : "Final tray";
+  upcoming.forEach(color => {
+    const item = document.createElement("span");
+    item.className = "next-pebble";
+    item.setAttribute("role", "img");
+    item.setAttribute("aria-label", `${color} pebble`);
+    item.appendChild(createPebble(color));
+    nextTrayEl.appendChild(item);
   });
 }
 
@@ -500,8 +497,8 @@ function nextTray() {
     return [...scheduledTray];
   }
 
-  const weights = round < 4 ? ["red", "blue", "green", "yellow"] : colors;
-  return Array.from({ length: 3 }, () => weights[Math.floor(Math.random() * weights.length)]);
+  // A final placement can empty the tray before the result screen is shown.
+  return [];
 }
 
 function inside(row, col) {
@@ -575,14 +572,14 @@ function getRoundResult(won, flowers) {
   if (movesUsed <= currentLevel.parMoves + 1) {
     return {
       title: "Garden Saved",
-      copy: "A careful finish with one move to spare. A cleaner Flow can earn the final mark.",
+      copy: `One move beyond the target route. ${movesLeft} moves remained.`,
       rating: 2,
     };
   }
 
   return {
-    title: "Last-Move Bloom",
-    copy: "You saved the garden on the final move. Every placement counted.",
+    title: movesLeft === 0 ? "Last-Move Bloom" : "Garden Saved",
+    copy: movesLeft === 0 ? "You saved the garden on the final move. Every placement counted." : `The garden bloomed with ${movesLeft} moves remaining.`,
     rating: 1,
   };
 }

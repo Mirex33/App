@@ -10,15 +10,17 @@ Prototype goals:
 - Demonstrate group clearing with three or more connected pebbles.
 - Show marked flower beds growing from seed bed to sprout to flower.
 - Seed one opening sprout so the first clear blooms into a visible flower bed.
-- Test a simple round target: bloom 4 marked beds before 14 moves run out.
+- Test level-specific targets of 2-5 flowers within 6-10 moves.
 - Preview strategic placements for the selected pebble without solving the puzzle.
 - Reward consecutive bed-growing moves with a lightweight Flow streak.
-- Grade completed rounds with one to three garden marks based on moves remaining.
+- Grade completed rounds against a reference move count.
 - Show moves used, bed-clearing moves, best Flow, and a persistent personal best.
 - Give failed rounds a concrete near-miss message and an immediate retry.
 - Provide a compact pause sheet with persistent sound and haptic toggles.
 - Use lightweight generated audio cues for placement, clearing, growth, and blooming.
-- Include five deterministic levels with verified target routes and increasing move pressure.
+- Include five independently authored levels with verified winning and losing routes.
+- Show the next tray so players can plan beyond the current three pebbles.
+- Test distant beds, multi-bed clears, an occupied crossing, and delayed large matches.
 - Store a separate personal best for every level and advance after a win.
 - Render generated pebble, sprout, and flower art inside compact gameplay masks.
 - Show a calmer, more tactile direction than the route-based prototype.
